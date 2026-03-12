@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado Interativo: Semiologia Ginecológica e Obstétrica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .question-card {
+            transition: all 0.3s ease;
+        }
+        .option-label {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        .option-input:checked + .option-label {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+            color: #1e40af;
+        }
+        .correct {
+            background-color: #dcfce7 !important;
+            border-color: #22c55e !important;
+            color: #166534 !important;
+        }
+        .incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            color: #991b1b !important;
+        }
+        .hidden-explanation {
+            display: none;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Simulado de Semiologia GO</h1>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+                Prepare-se para provas de residência, ENARE e ENAMED com questões inéditas e complexas baseadas em protocolos clínicos reais.
+            </p>
+            <div class="mt-6 flex flex-wrap justify-center gap-4 text-sm font-semibold">
+                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full"><i class="fa-solid fa-clipboard-list mr-2"></i>30 Questões</span>
+                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full"><i class="fa-solid fa-check-double mr-2"></i>Gabarito Comentado</span>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="sticky top-4 z-10 bg-white p-4 rounded-xl shadow-md mb-8 border border-slate-200">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-sm font-medium text-slate-700" id="progress-text">Progresso: 0/30</span>
+                <span class="text-sm font-bold text-blue-600" id="score-text">Acertos: 0%</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2.5">
+                <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Questions Container -->
+        <div id="quiz-container" class="space-y-12">
+            <!-- Questions will be injected here via JavaScript -->
+        </div>
+
+        <footer class="mt-20 text-center text-slate-500 text-sm pb-10">
+            <p>Material de estudo desenvolvido para estudantes de medicina e residentes.</p>
+        </footer>
+    </div>
+
+    <script>
+        const questions = [
+            // TOPICO 1: ANAMNESE GINECOLOGICA
+            {
+                topic: "Anamnese Ginecológica",
+                id: 1,
+                text: "M.J., 28 anos, procura o ambulatório de ginecologia para exame de rotina. Durante a coleta da história, relata que iniciou sua vida sexual aos 16 anos com parceiras do mesmo sexo, e aos 21 anos teve sua primeira relação sexual com penetração vaginal com um parceiro masculino. Atualmente, mantém relações com ambos os sexos. Na transcrição e interpretação técnica da anamnese ginecológica, como devem ser classificados os eventos ocorridos aos 16 e 21 anos, respectivamente, e qual a relevância clínica dessa distinção?",
+                options: [
+                    "Coitarca aos 16 anos e sexarca aos 21 anos; a coitarca avalia o risco de infecções sexualmente transmissíveis, enquanto a sexarca avalia o risco de gestação.",
+                    "Sexarca aos 16 anos e coitarca aos 21 anos; ambos os marcos são fundamentais, pois a sexarca marca o início da exposição a fatores de risco para ISTs em geral, enquanto a coitarca marca o início do risco de gestação e uma exposição diferenciada a patógenos como o HPV.",
+                    "Sexarca para ambos os eventos; na prática clínica contemporânea, não há distinção técnica relevante entre os termos, importando apenas o tempo total de atividade sexual.",
+                    "Coitarca aos 16 anos e sexarca aos 21 anos; a distinção é irrelevante para o rastreamento de câncer de colo de útero, que deve ser iniciado apenas após a primeira gestação.",
+                    "Sexarca aos 16 anos e coitarca aos 21 anos; a coitarca é um termo genérico, enquanto a sexarca refere-se estritamente à penetração vaginal."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Inverte os conceitos. <strong>B: CORRETA.</strong> A sexarca é o início da vida sexual (16 anos) e a coitarca é especificamente o primeiro coito vaginal (21 anos). A distinção é vital para entender o tempo de exposição ao HPV cervical e risco gestacional. <strong>C:</strong> Incorreta. Existem definições técnicas distintas. <strong>D:</strong> Incorreta. O rastreamento de câncer de colo independe de gestação. <strong>E:</strong> Incorreta. Inverte as definições dos termos."
+            },
+            {
+                topic: "Anamnese Ginecológica",
+                id: 2,
+                text: "Uma paciente de 35 anos queixa-se de 'menstruação desregulada e cansaço excessivo há cerca de 6 meses'. O médico, ao estruturar a anamnese, decide realizar um interrogatório sintomatológico (IS) minucioso para investigar causas sistêmicas. Qual das alternativas abaixo representa corretamente a aplicação e o objetivo do IS neste cenário clínico?",
+                options: [
+                    "O IS deve focar exclusivamente nos sintomas pélvicos, como dismenorreia e corrimento, evitando a coleta de dados de outros sistemas para não desviar do foco ginecológico.",
+                    "O IS é sinônimo de História da Doença Atual (HDA) e deve registrar apenas os sintomas temporais da queixa principal com as próprias palavras da paciente.",
+                    "O IS deve buscar sintomas em outros sistemas que possam ter relação com alterações hormonais, como sudorese noturna, ganho de peso, constipação, fadiga e alterações geniturinárias.",
+                    "O IS tem como objetivo exclusivo o levantamento de doenças crônicas prévias já diagnosticadas, como hipertensão e diabetes.",
+                    "O IS avalia os hábitos de vida, devendo focar primariamente no tabagismo, etilismo e padrão alimentar da paciente para justificar o cansaço."
+                ],
+                correct: 2,
+                explanation: "<strong>A:</strong> Incorreta. O IS deve ser sistêmico. <strong>B:</strong> Incorreta. HDA e IS são partes distintas da anamnese. <strong>C: CORRETA.</strong> O IS investiga sintomas em outros sistemas para identificar repercussões ou causas endócrinas para a queixa. <strong>D:</strong> Incorreta. Isso pertence aos antecedentes pessoais. <strong>E:</strong> Incorreta. Isso pertence aos hábitos de vida."
+            },
+            {
+                topic: "Anamnese Ginecológica",
+                id: 3,
+                text: "Durante a anamnese de uma paciente nuligesta de 42 anos, o médico investiga os antecedentes familiares. A paciente relata que sua mãe faleceu aos 50 anos devido a um câncer abdominal e sua tia materna teve câncer de mama aos 45 anos. Qual é a principal justificativa técnica para a ênfase na coleta detalhada desses dados?",
+                options: [
+                    "Determinar a necessidade imediata de contracepção definitiva, visto que a paciente já ultrapassou a idade reprodutiva ideal e possui risco genético.",
+                    "Avaliar exclusivamente o risco de doenças cardiovasculares e trombofilias, que são as principais causas de mortalidade feminina.",
+                    "Mapear doenças hereditárias ou de maior risco familiar, devendo-se investigar ativamente se o câncer abdominal da mãe era de ovário ou endométrio, para adequar o rastreamento oncológico ginecológico da paciente.",
+                    "Investigar as condições socioeconômicas da família, que geralmente são o fator determinante no prognóstico de doenças neoplásicas.",
+                    "Programar a Terapia Hormonal (TH) preventiva, que está indicada em todas as pacientes com histórico familiar de câncer de mama de primeiro grau."
+                ],
+                correct: 2,
+                explanation: "<strong>A:</strong> Incorreta. Risco familiar não indica laqueadura imediata. <strong>B:</strong> Incorreta. A queixa é oncológica. <strong>C: CORRETA.</strong> Cânceres de mama, ovário e endométrio têm forte componente familiar e devem ser mapeados para rastreamento. <strong>D:</strong> Incorreta. Socioeconomia não explica o padrão genético. <strong>E:</strong> Incorreta. Histórico familiar de câncer de mama é, muitas vezes, contraindicação relativa à TH."
+            },
+            {
+                topic: "Anamnese Ginecológica",
+                id: 4,
+                text: "Na elaboração da Queixa Principal (QP) e da História da Doença Atual (HDA) em ginecologia, a precisão da coleta de dados é essencial. Considere uma paciente que chega referindo 'dor na relação sexual e um líquido fedido na vagina que começou no mês passado'. Como essas informações devem ser tecnicamente registradas e exploradas na HDA?",
+                options: [
+                    "A QP deve ser traduzida imediatamente para termos médicos: 'Dispareunia e leucorreia fétida há 1 mês'. Na HDA, não há necessidade de investigar o uso de métodos contraceptivos.",
+                    "A QP deve registrar as próprias palavras da paciente, acompanhada do tempo de evolução. Na HDA, deve-se investigar a relação desses sintomas com a atividade sexual, investigar sangramento pós-coital, cor e prurido associados.",
+                    "A QP deve omitir o tempo de evolução, deixando esse dado exclusivamente para a HDA. Na HDA, o foco primário deve ser a idade da menarca e a regularidade do ciclo.",
+                    "A QP deve conter apenas o sintoma mais grave (dor). A secreção vaginal deve ser descrita nos antecedentes ginecológicos sexuais.",
+                    "Tanto a QP quanto a HDA devem resumir a queixa em 'risco de IST', encaminhando a paciente diretamente para o exame físico sem a necessidade de caracterizar fatores de melhora ou piora."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. A QP deve preferencialmente usar as palavras da paciente. <strong>B: CORRETA.</strong> Segue o rigor semiológico de registrar a queixa da paciente e detalhar na HDA as características dos sintomas. <strong>C:</strong> Incorreta. A QP deve ter o tempo de evolução. <strong>D:</strong> Incorreta. Todos os sintomas atuais vão na HDA. <strong>E:</strong> Incorreta. Reducionista e foge da boa prática semiológica."
+            },
+            {
+                topic: "Anamnese Ginecológica",
+                id: 5,
+                text: "As condições socioeconômicas são um pilar muitas vezes negligenciado na anamnese. Ao atender uma paciente com diagnóstico de endometriose profunda que necessita de acompanhamento rigoroso e medicação contínua, qual o impacto direto da avaliação socioeconômica na conduta médica?",
+                options: [
+                    "É útil apenas para fins de preenchimento de prontuário eletrônico em serviços públicos de saúde.",
+                    "Permite avaliar aspectos que podem interferir no acesso à saúde e na adesão ao tratamento, como nível de escolaridade, renda familiar e condições de moradia, orientando prescrições mais realistas.",
+                    "Substitui a necessidade de investigar hábitos de vida, pois a renda familiar determina o padrão alimentar e o uso de drogas ilícitas.",
+                    "Serve exclusivamente para indicar se a paciente tem condições de realizar cirurgias em hospitais da rede privada.",
+                    "Não tem impacto prático na ginecologia, visto que as patologias pélvicas são primariamente anatômicas ou hormonais."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Impacta a conduta. <strong>B: CORRETA.</strong> As condições socioeconômicas determinam a capacidade de seguir o tratamento proposto. <strong>C:</strong> Incorreta. Não substitui o IS. <strong>D:</strong> Incorreta. Visão limitada. <strong>E:</strong> Incorreta. Medicina é biopsicossocial."
+            },
+            {
+                topic: "Anamnese Ginecológica",
+                id: 6,
+                text: "Durante a revisão dos antecedentes pessoais e obstétricos de uma paciente na menopausa, o médico anota: 'G4 P3 A1 (2 Pn, 1 Pc, 1 curetagem prévia)'. O que esta fórmula obstétrica indica detalhadamente sobre a história da paciente?",
+                options: [
+                    "A paciente engravidou quatro vezes, teve três partos prematuros, um aborto e duas gestações múltiplas.",
+                    "A paciente teve quatro gestações, sendo três filhos vivos, um aborto, dois partos cesárea e um parto natural.",
+                    "A paciente teve quatro gestações no total; três evoluíram para parto (sendo dois partos naturais e um parto cesárea) e uma evoluiu para aborto, o qual necessitou de procedimento de curetagem.",
+                    "A paciente está atualmente na quarta gestação, já teve três partos e sofreu uma curetagem no último parto natural.",
+                    "A paciente possui quatro filhos vivos provenientes de três gestações, tendo sofrido um aborto com curetagem na primeira gestação."
+                ],
+                correct: 2,
+                explanation: "<strong>A:</strong> Incorreta. Não cita gemelaridade ou prematuridade. <strong>B:</strong> Incorreta. Troca o número de cesáreas. <strong>C: CORRETA.</strong> G4=4 gestações; P3=3 partos (2 Pn e 1 Pc); A1=1 aborto (com curetagem). <strong>D:</strong> Incorreta. Ela não está grávida (menopausa). <strong>E:</strong> Incorreta. Confunde a contagem de filhos com a de partos."
+            },
+
+            // TOPICO 2: EXAME DAS MAMAS
+            {
+                topic: "Exame das Mamas",
+                id: 7,
+                text: "Durante o exame clínico das mamas de uma paciente de 55 anos, o médico realiza a inspeção estática e, em seguida, solicita que a paciente pressione as mãos contra os quadris e eleve os braços acima da cabeça. Qual é a principal justificativa fisiopatológica estrutural para a realização dessa etapa dinâmica?",
+                options: [
+                    "A inspeção dinâmica serve para esvaziar os ductos lactíferos, facilitando a identificação de secreções papilares purulentas.",
+                    "A movimentação da musculatura peitoral pode acentuar retrações cutâneas, abaulamentos ou desvios do mamilo não visíveis em repouso, indicando possível aderência da lesão aos planos profundos ou infiltração tumoral.",
+                    "Permite relaxar a fáscia peitoral, facilitando exclusivamente a palpação dos linfonodos supraclaviculares que ficam ocultos em repouso.",
+                    "Tem o único objetivo de avaliar a assimetria natural de volume das mamas decorrente da ptose mamária típica da idade.",
+                    "Provoca rubor na pele, evidenciando o aspecto de 'casca de laranja' que só aparece sob estresse muscular."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Não esvazia ductos. <strong>B: CORRETA.</strong> A contração do peitoral puxa os ligamentos de Cooper se houver tumor infiltrativo, revelando retrações. <strong>C:</strong> Incorreta. Não foca em linfonodos. <strong>D:</strong> Incorreta. Assimetria se avalia na estática. <strong>E:</strong> Incorreta. Casca de laranja é edema linfático, visível na estática."
+            },
+            {
+                topic: "Exame das Mamas",
+                id: 8,
+                text: "O exame das cadeias linfáticas é indissociável do exame das mamas. Ao examinar a axila direita de uma paciente, o médico introduz os dedos profundamente e palpa a parede anterior, a parede posterior, além das regiões lateral, central e apical. Ele identifica um linfonodo de 2,5 cm, endurecido, indolor, fixo aos planos profundos. Qual a interpretação semiológica desse achado?",
+                options: [
+                    "O achado é fortemente sugestivo de processo infeccioso agudo, como uma mastite, devido à fixação aos planos profundos.",
+                    "O linfonodo descrito apresenta características inflamatórias crônicas benignas, comuns na perimenopausa.",
+                    "As características de endurecimento, ausência de dor e aderência aos planos profundos levantam alta suspeita de comprometimento neoplásico (malignidade).",
+                    "Linfonodos axilares apicais palpáveis são fisiológicos e decorrem da drenagem linfática normal do membro superior direito.",
+                    "A ausência de dor exclui o diagnóstico de câncer, sendo um indicativo claro de fibroadenoma mamário."
+                ],
+                correct: 2,
+                explanation: "<strong>A:</strong> Incorreta. Infecções causam dor. <strong>B:</strong> Incorreta. Benignos são móveis e elásticos. <strong>C: CORRETA.</strong> Tríade clássica de malignidade: endurecido, indolor e fixo. <strong>D:</strong> Incorreta. Linfonodos palpáveis devem ser investigados. <strong>E:</strong> Incorreta. Câncer de mama em estágios iniciais/linfonodais é tipicamente indolor."
+            },
+            {
+                topic: "Exame das Mamas",
+                id: 9,
+                text: "Uma paciente de 48 anos, nulípara, queixa-se de saída espontânea de líquido pela mama esquerda. Ao exame físico, o médico realiza a expressão mamilar e observa a saída de uma secreção sanguinolenta em 'gota', proveniente de um único ducto. Com base na semiologia das secreções mamilares, qual a conduta e suspeita diagnóstica mais apropriada?",
+                options: [
+                    "Trata-se de galactorreia fisiológica devido à idade perimenopausal; não requer investigação adicional, pois a secreção sanguinolenta é comum nesta fase.",
+                    "A secreção é suspeita e frequentemente associada a papiloma intraductal, podendo também ocorrer em casos de câncer de mama. Requer investigação complementar por ser espontânea, unilateral e uniductal.",
+                    "O quadro sugere ectasia ductal severa, uma condição invariavelmente maligna que altera a cor do fluido para vermelho vivo.",
+                    "É indicativo de abscesso mamário profundo, devendo-se iniciar antibioticoterapia imediata, pois a secreção sanguinolenta antecede a purulenta.",
+                    "Secreções provindas de um único ducto são sempre benignas e relacionadas ao uso de medicamentos como antidepressivos."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Sanguinolenta nunca é fisiológica. <strong>B: CORRETA.</strong> Secreção uniductal, unilateral e sanguinolenta é critério de alarme. <strong>C:</strong> Incorreta. Ectasia costuma dar secreção espessa e escura. <strong>D:</strong> Incorreta. Falta sinais de inflamação. <strong>E:</strong> Incorreta. Antidepressivos causam galactorreia bilateral/leitosa."
+            },
+            {
+                topic: "Exame das Mamas",
+                id: 10,
+                text: "A técnica correta de palpação do parênquima mamário é crucial para a sensibilidade do exame clínico. Sobre este procedimento, assinale a alternativa que descreve a técnica preconizada:",
+                options: [
+                    "A paciente deve estar sentada, com os braços relaxados; o examinador palpa a mama com a ponta dos polegares utilizando apenas pressão superficial.",
+                    "A paciente é posicionada em decúbito dorsal, com a mão do lado examinado atrás da cabeça para achatar a mama sobre a parede torácica. O examinador usa as polpas digitais (indicador, médio e anelar) com pressões variadas, cobrindo toda a extensão da mama.",
+                    "Deve-se utilizar a manobra de pinçamento da mama (entre o polegar e o indicador) para avaliar a presença de cistos profundos na paciente em decúbito lateral.",
+                    "A palpação restringe-se aos quadrantes superiores, onde ocorre a maioria dos cânceres, sendo dispensável a avaliação da região retroareolar e da cauda axilar (prolongamento de Spence).",
+                    "A técnica radial é a única recomendada pela literatura, iniciando-se sempre da clavícula em direção ao mamilo com pressão exclusivamente profunda."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Posição errada. <strong>B: CORRETA.</strong> Descrição clássica da técnica de palpação sistemática. <strong>C:</strong> Incorreta. Pinçamento gera falsos positivos. <strong>D:</strong> Incorreta. Deve-se palpar tudo. <strong>E:</strong> Incorreta. Existem várias técnicas (circular, vertical), não apenas radial."
+            },
+            {
+                topic: "Exame das Mamas",
+                id: 11,
+                text: "Durante a inspeção estática das mamas de uma paciente de 62 anos, nota-se que a pele do quadrante superolateral da mama direita apresenta-se espessada, eritematosa e com pontilhado de depressões que lembram a casca de uma laranja (peau d'orange). Fisiopatologicamente, esse sinal clínico clássico é mais frequentemente causado por:",
+                options: [
+                    "Hiperprolactinemia severa causando distensão dos ductos galactóforos.",
+                    "Infecção bacteriana aguda superficial (impetigo) do complexo areolopapilar.",
+                    "Comprometimento e bloqueio da drenagem linfática dérmica, frequentemente associado à infiltração por carcinoma inflamatório ou avançado da mama.",
+                    "Aderência benigna dos ligamentos de Cooper após o climatério, devido à involução fibroadiposa da mama.",
+                    "Alteração eczematosa superficial típica da Doença de Paget, que se restringe à derme da aréola."
+                ],
+                correct: 2,
+                explanation: "<strong>A:</strong> Incorreta. Prolactina não afeta a pele assim. <strong>B:</strong> Incorreta. Impetigo não dá esse aspecto. <strong>C: CORRETA.</strong> Bloqueio linfático gera edema cutâneo com depressões nos poros. <strong>D:</strong> Incorreta. Atrofia não causa peau d'orange. <strong>E:</strong> Incorreta. Paget é descamativo/ulcerativo no mamilo."
+            },
+            {
+                topic: "Exame das Mamas",
+                id: 12,
+                text: "No contexto do exame ganglionar associado às mamas, um achado em uma região linfática específica levanta um grau de alerta máximo para doença maligna avançada (neoplasia mamária ou até gastrointestinal), exigindo rápida investigação. Qual cadeia linfática, quando apresenta linfonodomegalia palpável, reflete essa descrição e qual o posicionamento ideal do paciente para o seu exame?",
+                options: [
+                    "Cadeia axilar posterior (grupo subescapular); palpação com a paciente em decúbito dorsal e braços elevados.",
+                    "Cadeia infraclavicular; palpação ao longo do sulco deltopeitoral com a paciente de pé.",
+                    "Cadeia supraclavicular; palpada preferencialmente com a paciente sentada e com os ombros relaxados.",
+                    "Cadeia mamária interna; palpada diretamente sobre o esterno com a paciente em fletida para frente.",
+                    "Linfonodos sentinelas da aréola; inspecionados visualmente sem necessidade de palpação profunda."
+                ],
+                correct: 2,
+                explanation: "<strong>A:</strong> Incorreta. É axilar, mas menos específica. <strong>B:</strong> Incorreta. Importante, mas não a mais crítica citada. <strong>C: CORRETA.</strong> O linfonodo de Virchow (supraclavicular) é sinal de alerta oncológico. <strong>D:</strong> Incorreta. Difícil palpação manual. <strong>E:</strong> Incorreta. Sentinela não se vê a olho nu."
+            },
+
+            // TOPICO 3: EXAME ESPECULAR E TOQUE
+            {
+                topic: "Exame Ginecológico",
+                id: 13,
+                text: "Ao preparar a paciente para o exame especular visando a coleta do exame citopatológico (Papanicolaou) de rastreamento do câncer de colo de útero, o médico deve adotar certos cuidados com o instrumental. Assinale a conduta técnica correta e sua respectiva justificativa:",
+                options: [
+                    "O espéculo deve ser abundantemente coberto com lubrificante em gel antes da introdução, para minimizar a dispareunia frequentemente relatada pela paciente.",
+                    "O espéculo deve ser introduzido na posição horizontal e aberto rapidamente para evitar espasmo da musculatura vaginal.",
+                    "O espéculo pode ser aquecido em água morna ou levemente umedecido com água, evitando-se o uso de lubrificantes, pois estes podem interferir na qualidade da amostra e na fixação do material citológico.",
+                    "Deve-se utilizar obrigatoriamente um espéculo metálico aquecido a 40°C, pois o espéculo descartável de plástico altera o pH vaginal e inviabiliza a citologia.",
+                    "A inspeção vulvar deve ser omitida caso o objetivo da consulta seja apenas a coleta do citopatológico, introduzindo-se o espéculo de imediato."
+                ],
+                correct: 2,
+                explanation: "<strong>A:</strong> Incorreta. Gel altera o Papanicolaou. <strong>B:</strong> Incorreta. Introduz-se oblíquo. <strong>C: CORRETA.</strong> Lubrificantes comuns são proibidos na coleta de citologia. <strong>D:</strong> Incorreta. Pode usar plástico. <strong>E:</strong> Incorreta. Inspeção vulvar é sempre obrigatória."
+            },
+            {
+                topic: "Exame Ginecológico",
+                id: 14,
+                text: "O toque vaginal bimanual é a manobra semiológica de excelência para avaliar os órgãos pélvicos internos. Durante esse exame em uma paciente de 30 anos com dor pélvica crônica, o examinador posiciona os dedos indicador e médio no canal vaginal e a outra mão sobre o abdome inferior. O objetivo fisiomecânico da mão abdominal nesta manobra é:",
+                options: [
+                    "Comprimir os ureteres contra a parede pélvica para investigar sintomas urinários irritativos.",
+                    "Promover relaxamento da parede abdominal através de massagem circular, distraindo a paciente da dor provocada pela mão vaginal.",
+                    "Empurrar as alças intestinais cranialmente para evitar que ocultem o colo uterino durante a palpação profunda do fórnice anterior.",
+                    "Comprimir suavemente o útero e os anexos de encontro aos dedos que estão na vagina, permitindo delimitar tamanho, forma, posição, mobilidade e a presença de dor ou massas.",
+                    "Fixar o útero no fundo de saco de Douglas, forçando sua retroversão para testar a resistência dos ligamentos uterossacros."
+                ],
+                correct: 3,
+                explanation: "<strong>A:</strong> Incorreta. Não avalia ureter assim. <strong>B:</strong> Incorreta. Objetivo é mecânico, não massagem. <strong>C:</strong> Incorreta. Objetivo é palpar órgãos genitais. <strong>D: CORRETA.</strong> A mão externa traz as estruturas para perto da mão interna. <strong>E:</strong> Incorreta. Fixar o útero no Douglas seria doloroso e incorreto."
+            },
+            {
+                topic: "Exame Ginecológico",
+                id: 15,
+                text: "Durante a inspeção da vulva de uma paciente de 22 anos, o médico observa a presença de lesões exofíticas, papilomatosas, de aspecto verrucoso e bordas irregulares na região fúrcula posterior, lembrando o aspecto de 'crista de galo'. Outra paciente, de 26 anos, apresenta múltiplas vesículas dolorosas agrupadas sobre base eritematosa nos pequenos lábios. Essas duas apresentações clínicas sugerem, respectivamente, infecção por:",
+                options: [
+                    "Herpes genital (HHV-2) e Sífilis primária (Treponema pallidum).",
+                    "Papilomavírus Humano (HPV) e Herpes genital (HHV-2).",
+                    "Molusco contagioso (Poxvírus) e Cancro mole (Haemophilus ducreyi).",
+                    "Herpes genital (HHV-2) e Papilomavírus Humano (HPV).",
+                    "Candidíase vulvovaginal e Herpes genital (HHV-2)."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Inverteu a primeira. <strong>B: CORRETA.</strong> Crista de galo = HPV; Vesículas dolorosas = Herpes. <strong>C:</strong> Incorreta. Molusco e Cancro mole têm outras morfologias. <strong>D:</strong> Incorreta. Inverteu ambas. <strong>E:</strong> Incorreta. Candidíase não dá vesículas."
+            },
+            {
+                topic: "Exame Ginecológico",
+                id: 16,
+                text: "Na técnica de introdução do espéculo vaginal, a anatomia do assoalho pélvico e do intróito vaginal deve ser respeitada para evitar iatrogenias e desconforto excessivo. Qual o movimento correto que o examinador deve realizar ao introduzir as valvas do espéculo?",
+                options: [
+                    "Introduzir o espéculo totalmente aberto e na vertical, empurrando as paredes vaginais laterais para visualizar o trajeto.",
+                    "Introduzir o espéculo fechado, em posição oblíqua (acompanhando o eixo vaginal), e após a introdução completa, girá-lo para a posição horizontal e abri-lo lentamente.",
+                    "Introduzir o espéculo fechado e na posição estritamente horizontal desde o início, pressionando-o contra a uretra anterior para proteger a fúrcula posterior.",
+                    "Afastar os pequenos lábios e introduzir o espéculo girando-o em 360 graus continuamente para avaliar as paredes vaginais em espiral até alcançar o colo.",
+                    "O espéculo deve ser introduzido semiaberto em um ângulo de 90 graus para criar pressão negativa na cavidade vaginal."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Aberto dói. <strong>B: CORRETA.</strong> Técnica padrão para minimizar trauma no introito. <strong>C:</strong> Incorreta. Horizontalizado dói na entrada. <strong>D:</strong> Incorreta. Rotação em 360 é desnecessária e traumática. <strong>E:</strong> Incorreta. Semiaberto machuca."
+            },
+            {
+                topic: "Exame Ginecológico",
+                id: 17,
+                text: "O toque vaginal permite avaliar o fundo de saco de Douglas (fundo de saco vaginal posterior). A presença de abaulamento tenso e dor excruciante à palpação dessa região (Grito de Douglas) é um sinal semiológico clássico que sugere fortemente qual complicação?",
+                options: [
+                    "Prolapso uterino de grau I.",
+                    "Coleção de sangue ou pus livre na cavidade pélvica, como ocorre em gravidez ectópica rota ou doença inflamatória pélvica aguda severa.",
+                    "Retenção urinária aguda com distensão vesical comprimindo a vagina anterior.",
+                    "Presença de pólipo endocervical volumoso exteriorizado pelo orifício externo do colo.",
+                    "Aderência crônica uterina decorrente de miomatose uterina intramural."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Prolapso é descida de órgãos. <strong>B: CORRETA.</strong> Grito de Douglas = irritação peritoneal por fluido no fundo de saco. <strong>C:</strong> Incorreta. Bexiga é anterior. <strong>D:</strong> Incorreta. Pólipo dói no toque bimanual, mas não dá grito de Douglas típico. <strong>E:</strong> Incorreta. Aderências causam dor crônica, não aguda excruciante."
+            },
+            {
+                topic: "Exame Ginecológico",
+                id: 18,
+                text: "O exame físico ginecológico exige preparos específicos para o conforto da paciente e a eficácia da semiologia. Antes de posicionar a paciente na mesa (posição de litotomia) para o toque vaginal e o exame especular, o médico solicita que ela esvazie a bexiga. Qual a justificativa técnica primordial para essa orientação?",
+                options: [
+                    "A bexiga cheia inverte o pH vaginal, mascarando a avaliação do corrimento.",
+                    "A bexiga cheia desloca o útero para o sacro, falseando seu tamanho e formato, além de causar grande desconforto à paciente durante a palpação bimanual e dificultar a avaliação dos anexos e da região anterior.",
+                    "É um passo necessário apenas se o examinador for coletar a citologia cervical, pois a bexiga distendida bloqueia a visão com o espéculo médio.",
+                    "Previne a incontinência urinária de esforço crônica que pode ser desencadeada pelo uso prolongado do espéculo.",
+                    "Facilita exclusivamente a palpação das glândulas de Bartholin na vulva."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. pH não muda assim. <strong>B: CORRETA.</strong> Bexiga vazia é essencial para o toque bimanual. <strong>C:</strong> Incorreta. Afeta o toque mais que o especular. <strong>D:</strong> Incorreta. O espéculo não causa incontinência crônica. <strong>E:</strong> Incorreta. Bartholin é vulvar, não pélvico interno."
+            },
+
+            // TOPICO 4: SEMIOLOGIA OBSTÉTRICA
+            {
+                topic: "Semiologia Obstétrica",
+                id: 19,
+                text: "Gestante comparece à primeira consulta de pré-natal. Em sua história pregressa, relata que sua primeira gravidez foi única e evoluiu para parto normal a termo. Sua segunda gravidez foi gemelar, nascendo duas crianças por parto cesariana prematuro. A terceira gestação evoluiu para um aborto espontâneo no primeiro trimestre. Considerando a gestação atual, qual é a fórmula obstétrica correta desta paciente?",
+                options: [
+                    "G3 P3 A1.",
+                    "G4 P2 A1.",
+                    "G4 P3 A1.",
+                    "G3 P2 A1.",
+                    "G4 P4 A1."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Esqueceu a gestação atual. <strong>B: CORRETA.</strong> G4 (Atual+3 prévias); P2 (Parto único + Parto gemelar = 2 eventos de parto); A1 (Aborto). <strong>C:</strong> Incorreta. Parto gemelar conta como 1 evento de parto. <strong>D:</strong> Incorreta. Ignorou a atual. <strong>E:</strong> Incorreta. P não conta filhos, mas eventos."
+            },
+            {
+                topic: "Semiologia Obstétrica",
+                id: 20,
+                text: "Paciente chega à UBS com atraso menstrual, e o BhCG sérico é positivo. Ela informa, com precisão, que a Data da Última Menstruação (DUM) ocorreu em 18/07/2025. Utilizando a Regra de Nägele para calcular a Data Provável do Parto (DPP), qual será o resultado exato esperado?",
+                options: [
+                    "25/04/2026.",
+                    "25/03/2026.",
+                    "21/04/2026.",
+                    "25/05/2026.",
+                    "18/04/2026."
+                ],
+                correct: 0,
+                explanation: "<strong>A: CORRETA.</strong> Dia: 18+7=25; Mês: 07-3=04; Ano: 2025+1=2026. <strong>B:</strong> Incorreta. Erro no mês. <strong>C:</strong> Incorreta. Erro no dia. <strong>D:</strong> Incorreta. Erro no mês. <strong>E:</strong> Incorreta. Esqueceu de somar os 7 dias."
+            },
+            {
+                topic: "Semiologia Obstétrica",
+                id: 21,
+                text: "Uma gestante de 32 semanas de idade gestacional (3º trimestre) queixa-se de vários sintomas e está apreensiva querendo saber se 'é normal da gravidez'. Com base na semiologia obstétrica dos sintomas fisiológicos esperados por trimestre, qual grupo de sintomas é característico e esperado nesta fase atual da gestação?",
+                options: [
+                    "Náuseas matinais severas, tontura e sangramento de implantação.",
+                    "Aparecimento de melasma e primeira percepção dos movimentos fetais.",
+                    "Dispneia leve, aumento acentuado da frequência urinária, sensação de peso pélvico, dor lombar e contrações irregulares de Braxton-Hicks.",
+                    "Sonolência intensa, diminuição do apetite e escurecimento inicial das aréolas.",
+                    "Útero na altura da cicatriz umbilical e hipersensibilidade a odores."
+                ],
+                correct: 2,
+                explanation: "<strong>A:</strong> Incorreta. 1º trimestre. <strong>B:</strong> Incorreta. 2º trimestre. <strong>C: CORRETA.</strong> Sintomas compressivos e preparatórios do 3º trimestre. <strong>D:</strong> Incorreta. 1º trimestre. <strong>E:</strong> Incorreta. 2º trimestre."
+            },
+            {
+                topic: "Semiologia Obstétrica",
+                id: 22,
+                text: "O cálculo correto da idade gestacional (IG) é a espinha dorsal do pré-natal. Uma paciente comparece sem lembrar da sua DUM e com ciclos menstruais previamente muito irregulares. Ela traz um ultrassom transvaginal realizado semanas atrás e um ultrassom obstétrico recente. Para obter a datação mais precisa da gestação, qual parâmetro ultrassonográfico deve ser priorizado?",
+                options: [
+                    "A circunferência abdominal (CA) medida no terceiro trimestre, pois reflete o ganho de peso fetal recente.",
+                    "O comprimento do fêmur (CF) aferido após 28 semanas.",
+                    "O comprimento cabeça-nádega (CCN ou CRL) medido no primeiro trimestre, pois apresenta a menor variação biológica e maior precisão na estimativa da IG.",
+                    "O diâmetro biparietal (DBP) aferido na 36a semana.",
+                    "O volume de líquido amniótico mensurado no segundo trimestre."
+                ],
+                correct: 2,
+                explanation: "<strong>A:</strong> Incorreta. CA avalia peso, não idade. <strong>B:</strong> Incorreta. Tardia. <strong>C: CORRETA.</strong> CCN no 1º tri é a medida mais fidedigna. <strong>D:</strong> Incorreta. Muito tardio. <strong>E:</strong> Incorreta. Líquido não data gravidez."
+            },
+            {
+                topic: "Semiologia Obstétrica",
+                id: 23,
+                text: "Mulher descobre estar grávida, mas não se recorda do dia exato de sua DUM, lembrando apenas que 'foi bem no final do mês de outubro'. Nestes casos, na ausência imediata de ultrassonografia, a recomendação semiológica padrão para estimar a DUM e iniciar os cálculos temporários de IG e DPP é fixar a data da menstruação no dia:",
+                options: [
+                    "Dia 10 do mês relatado.",
+                    "Dia 15 do mês relatado, por representar a média.",
+                    "Dia 5 do mês relatado, garantindo uma margem de segurança.",
+                    "Dia 30 do mês relatado, já que foi no último dia possível.",
+                    "Dia 25 do mês relatado."
+                ],
+                correct: 4,
+                explanation: "<strong>A:</strong> Incorreta. Início. <strong>B:</strong> Incorreta. Meio. <strong>C:</strong> Incorreta. Início. <strong>D:</strong> Incorreta. Extremidade incerta. <strong>E: CORRETA.</strong> Protocolo para 'final do mês' é usar o dia 25."
+            },
+            {
+                topic: "Semiologia Obstétrica",
+                id: 24,
+                text: "O uso do gestograma (disco) é universal nas consultas de pré-natal para agilizar os cálculos. Sobre os princípios de funcionamento desta ferramenta, assinale a afirmativa correta:",
+                options: [
+                    "O disco baseia-se em uma gestação de 280 dias e calcula a IG e a DPP alinhando a DUM na escala; no entanto, perde totalmente a confiabilidade se a paciente tiver ciclos menstruais perfeitamente regulares de 28 dias.",
+                    "O gestograma estima a DPP assumindo que a gestação humana completa dura, em média, cerca de 40 semanas (280 dias) contadas a partir do primeiro dia da última menstruação, e é extremamente útil e rápido, embora possua a limitação de ser menos preciso em mulheres com ciclos irregulares.",
+                    "Para utilizar o gestograma, o profissional deve alinhar a seta na data da concepção (relação sexual) e não na DUM, calculando assim 38 semanas até o parto.",
+                    "O gestograma é uma ferramenta moderna baseada exclusivamente em dados biométricos fetais (peso e altura materna), substituindo a regra de Nägele.",
+                    "Ele calcula a IG em meses lunares, sendo obsoleto para a determinação de semanas completas exigidas pela OMS."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Pelo contrário, é muito confiável no ciclo de 28. <strong>B: CORRETA.</strong> Resumo perfeito do uso clínico do disco. <strong>C:</strong> Incorreta. Usa-se a DUM. <strong>D:</strong> Incorreta. É puramente cronológico. <strong>E:</strong> Incorreta. Calcula semanas."
+            },
+
+            // TOPICO 5: EXAME FÍSICO OBSTÉTRICO
+            {
+                topic: "Exame Físico Obstétrico",
+                id: 25,
+                text: "Na primeira consulta de pré-natal, uma paciente apresenta um Índice de Massa Corporal (IMC) pré-gestacional calculado em 32 kg/m2 (obesidade). Segundo as recomendações do Ministério da Saúde, qual deve ser a meta de ganho de peso total para essa paciente ao final de toda a gestação?",
+                options: [
+                    "Entre 5,0 a 9,0 kg no total, com uma média de ganho semanal no 2º e 3º trimestres muito inferior ao de gestantes com IMC adequado.",
+                    "Entre 11,5 a 16,0 kg, mantendo o padrão universal de nutrição fetal garantida.",
+                    "Ela não deve ganhar peso sob nenhuma hipótese, devendo iniciar restrição calórica severa para manter ou perder peso.",
+                    "Entre 7,0 a 11,5 kg.",
+                    "Entre 12,5 a 18,0 kg, para compensar a resistência insulínica tecidual associada à obesidade."
+                ],
+                correct: 0,
+                explanation: "<strong>A: CORRETA.</strong> Faixa oficial para Obesidade (IMC > 30). <strong>B:</strong> Incorreta. Peso adequado. <strong>C:</strong> Incorreta. Dieta restritiva é perigosa na gravidez. <strong>D:</strong> Incorreta. Sobrepeso. <strong>E:</strong> Incorreta. Baixo peso."
+            },
+            {
+                topic: "Exame Físico Obstétrico",
+                id: 26,
+                text: "O rastreamento dos distúrbios hipertensivos na gestação exige técnica rigorosa na aferição da Pressão Arterial (PA). Qual das seguintes orientações sobre o posicionamento e a técnica de aferição da PA na paciente obstétrica está completamente correta?",
+                options: [
+                    "A gestante deve estar em repouso por pelo menos 5 minutos; deve-se preferir que ela fique de pé para evitar a compressão aortocava e o braço deve estar esticado para baixo.",
+                    "Aferir após a atividade física leve para testar a reserva cardiovascular; a gestante deve estar sentada, com costas apoiadas e pés pendentes.",
+                    "A gestante deve estar sentada, com costas reforçadas e pés no chão, braço no nível do coração, devendo-se realizar duas medidas com intervalo de 1 a 2 minutos e utilizar o maior valor obtido.",
+                    "Recomenda-se medir sempre em braços alternados a cada consulta para obter uma média global da resistência vascular periférica.",
+                    "Não há necessidade de restrição de tabagismo ou cafeína antes da medida, pois não alteram a reatividade vascular em grávidas."
+                ],
+                correct: 2,
+                explanation: "<strong>A:</strong> Incorreta. Sentada, não de pé. <strong>B:</strong> Incorreta. Em repouso. <strong>C: CORRETA.</strong> Técnica oficial preconizada pelo MS. <strong>D:</strong> Incorreta. Prefira o mesmo braço. <strong>E:</strong> Incorreta. Deve restringir cafeína/cigarro 30 min antes."
+            },
+            {
+                topic: "Exame Físico Obstétrico",
+                id: 27,
+                text: "A aferição da Altura Uterina (AU) é fundamental para rastrear distúrbios de crescimento fetal. Para que a correlação entre a medida em centímetros e a idade gestacional seja clinicamente válida, a técnica de medição deve ser padronizada. Como o examinador deve proceder com a fita métrica?",
+                options: [
+                    "A fita métrica deve seguir a linha alba desde a cicatriz umbilical até o fundo uterino, medindo em polegadas.",
+                    "Fixar a extremidade da fita métrica na margem superior da sínfise púbica com uma mão e deslizar a fita entre os dedos da outra mão até alcançar o fundo do útero delimitado pela margem cubital dessa mão.",
+                    "Posicionar o zero da fita métrica no apêndice xifoide e medir até a margem inferior da sínfise púbica.",
+                    "Medir horizontalmente a circunferência abdominal materna na altura do umbigo, sendo essa a verdadeira técnica da AU.",
+                    "A palpação das partes fetais (Leopold) deve ser realizada obrigatoriamente após a medida da AU, para não alterar a posição do útero antes da aferição com a fita."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Centímetros e desde a sínfise. <strong>B: CORRETA.</strong> Descrição técnica exata. <strong>C:</strong> Incorreta. Inverteu os polos. <strong>D:</strong> Incorreta. Isso é CA, não AU. <strong>E:</strong> Incorreta. Leopold é antes da AU."
+            },
+            {
+                topic: "Exame Físico Obstétrico",
+                id: 28,
+                text: "No terceiro tempo da manobra de Leopold-Zweifel, qual é o objetivo específico e a técnica correspondente executada pelo obstetra?",
+                options: [
+                    "Colocar as duas mãos nas fossas ilíacas, deslizando em direção à pelve para determinar a situação fetal.",
+                    "Deslizar as mãos lateralmente para sentir o dorso e as pequenas partes do feto, identificando a posição.",
+                    "Delimitar o fundo uterino com as mãos para reconhecer qual polo fetal o ocupa (geralmente as nádegas).",
+                    "Apreender o polo fetal que se apresenta no estreito superior da pelve para explorar sua mobilidade e confirmar a apresentação.",
+                    "Auscultar os batimentos cardíacos fetais usando as polpas digitais combinadas com compressão suprapúbica."
+                ],
+                correct: 3,
+                explanation: "<strong>A:</strong> Incorreta. 4º tempo. <strong>B:</strong> Incorreta. 2º tempo. <strong>C:</strong> Incorreta. 1º tempo. <strong>D: CORRETA.</strong> 3º tempo (Manobra de Apreensão). <strong>E:</strong> Incorreta. BCF não é Leopold."
+            },
+            {
+                topic: "Exame Físico Obstétrico",
+                id: 29,
+                text: "Na descrição da estática fetal, uma gestante em trabalho de parto é avaliada, e consta no prontuário que o feto encontra-se em 'Situação transversa'. O que isso significa fisiologicamente?",
+                options: [
+                    "O eixo do feto está paralelo ao eixo uterino, o que invariavelmente leva a uma apresentação cefálica fletida.",
+                    "O eixo do feto é perpendicular ao eixo uterino materno; neste caso, a apresentação associada costuma ser a córmica (o ombro ocupa o estreito superior), o que torna o parto vaginal extremamente complicado ou impossível.",
+                    "O eixo do feto forma um ângulo oblíquo; a apresentação é pélvica franca, pois as nádegas forçam a dilatação lateral do colo uterino.",
+                    "Refere-se à relação do dorso fetal com o lado direito ou esquerdo materno, sendo sinônimo de 'Posição occipitoanterior'.",
+                    "Indica que a cabeça fetal já transpôs o estreito médio e iniciou o movimento de restituição transversa."
+                ],
+                correct: 1,
+                explanation: "<strong>A:</strong> Incorreta. Seria longitudinal. <strong>B: CORRETA.</strong> Transversa = perpendicular. Apresentação córmica. <strong>C:</strong> Incorreta. Oblíqua é intermediária. <strong>D:</strong> Incorreta. Posição é outra coisa. <strong>E:</strong> Incorreta. Restituição é biomecânica do parto."
+            },
+            {
+                topic: "Exame Físico Obstétrico",
+                id: 30,
+                text: "Em relação aos métodos de ausculta e os parâmetros de normalidade dos Batimentos Cardíacos Fetais (BCF) na prática clínica diária, assinale a correta:",
+                options: [
+                    "A frequência cardíaca fetal basal normal situa-se entre 110 e 160 batimentos por minuto (bpm), podendo ser detectada com Sonar Doppler a partir da 10a a 12a semana e pelo estetoscópio de Pinard a partir da 20a semana.",
+                    "Bradicardia fetal é definida por BCF < 140 bpm, indicando sofrimento fetal agudo na 30a semana.",
+                    "O Sonar Doppler, por ser um aparelho que emite radiação ionizante, só deve ser usado em gestações de alto risco após a 28a semana.",
+                    "Para diferenciar os BCF do pulso materno em casos de taquicardia materna grave, o examinador deve confiar unicamente na intensidade do som emitido pelo Doppler.",
+                    "O estetoscópio de Pinard detecta os batimentos desde a 8a semana se a gestante não apresentar panículo adiposo espesso."
+                ],
+                correct: 0,
+                explanation: "<strong>A: CORRETA.</strong> Parâmetros e janelas temporais oficiais. <strong>B:</strong> Incorreta. Bradicardia é < 110. <strong>C:</strong> Incorreta. Doppler é som, não radiação ionizante. <strong>D:</strong> Incorreta. Deve-se palpar o pulso materno junto. <strong>E:</strong> Incorreta. Pinard só após 20 sem."
+            }
+        ];
+
+        let answeredCount = 0;
+        let correctCount = 0;
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden';
+                questionDiv.id = `q-${index}`;
+
+                const optionsHtml = q.options.map((opt, optIndex) => `
+                    <div class="relative mb-3">
+                        <input type="radio" name="question-${index}" id="q${index}o${optIndex}" class="option-input hidden" value="${optIndex}" onchange="checkAnswer(${index}, ${optIndex})">
+                        <label for="q${index}o${optIndex}" class="option-label block p-4 rounded-xl border-2 border-slate-100 bg-slate-50 hover:border-blue-200 hover:bg-white text-slate-700 font-medium">
+                            <span class="inline-block w-8 h-8 mr-3 text-center leading-7 rounded-full bg-white border border-slate-200 text-slate-400 font-bold text-sm">${String.fromCharCode(65 + optIndex)}</span>
+                            ${opt}
+                        </label>
+                    </div>
+                `).join('');
+
+                questionDiv.innerHTML = `
+                    <div class="bg-slate-50 px-6 py-3 border-b border-slate-100 flex justify-between items-center">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-500">${q.topic}</span>
+                        <span class="text-xs font-semibold text-slate-400">Questão ${index + 1} de 30</span>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-lg font-semibold text-slate-800 mb-6">${q.text}</p>
+                        <div class="options-group">
+                            ${optionsHtml}
+                        </div>
+                        <div id="explanation-${index}" class="hidden-explanation mt-6 p-6 rounded-xl bg-slate-50 border-l-4 border-blue-500">
+                            <h4 class="font-bold text-blue-700 mb-2 italic">Gabarito Comentado:</h4>
+                            <p class="text-slate-600 leading-relaxed">${q.explanation}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function checkAnswer(questionIndex, selectedOptionIndex) {
+            const q = questions[questionIndex];
+            const explanationDiv = document.getElementById(`explanation-${questionIndex}`);
+            const inputs = document.getElementsByName(`question-${questionIndex}`);
+            
+            // Disable all inputs for this question after selection
+            inputs.forEach(input => input.disabled = true);
+
+            const labels = document.querySelectorAll(`#q-${questionIndex} .option-label`);
+            
+            // Highlight correct and incorrect
+            if (selectedOptionIndex === q.correct) {
+                labels[selectedOptionIndex].classList.add('correct');
+                correctCount++;
+            } else {
+                labels[selectedOptionIndex].classList.add('incorrect');
+                labels[q.correct].classList.add('correct');
+            }
+
+            // Show explanation
+            explanationDiv.style.display = 'block';
+            
+            // Update Progress
+            answeredCount++;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progressText = document.getElementById('progress-text');
+            const scoreText = document.getElementById('score-text');
+            const progressBar = document.getElementById('progress-bar');
+            
+            const progressPercent = (answeredCount / questions.length) * 100;
+            const scorePercent = answeredCount > 0 ? (correctCount / answeredCount) * 100 : 0;
+            
+            progressText.innerText = `Progresso: ${answeredCount}/${questions.length}`;
+            scoreText.innerText = `Acertos: ${scorePercent.toFixed(0)}%`;
+            progressBar.style.width = `${progressPercent}%`;
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
